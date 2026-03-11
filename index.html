@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+
+<meta charset="UTF-8">
+<title>موسوعة الأذكار</title>
+
+<style>
+
+body{
+font-family:Tahoma;
+direction:rtl;
+background:#f3f4f6;
+margin:0;
+padding:0;
+}
+
+header{
+background:#065f46;
+color:white;
+padding:20px;
+text-align:center;
+font-size:28px;
+}
+
+nav{
+background:#047857;
+padding:10px;
+text-align:center;
+}
+
+nav button{
+padding:10px 15px;
+margin:5px;
+border:none;
+background:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+.container{
+padding:20px;
+max-width:900px;
+margin:auto;
+}
+
+.card{
+background:white;
+padding:20px;
+margin:15px 0;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.zekr{
+font-size:20px;
+margin-bottom:10px;
+}
+
+.count{
+font-size:18px;
+color:#065f46;
+}
+
+button.counter{
+background:#065f46;
+color:white;
+padding:10px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+.dark{
+background:#111827;
+color:white;
+}
+
+.dark .card{
+background:#1f2937;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+موسوعة الأذكار اليومية
+</header>
+
+<nav>
+
+<button onclick="showMorning()">أذكار الصباح</button>
+<button onclick="showEvening()">أذكار المساء</button>
+<button onclick="showTasbeeh()">السبحة</button>
+<button onclick="toggleDark()">الوضع الليلي</button>
+
+</nav>
+
+<div class="container" id="content">
+
+</div>
+
+<script>
+
+function showMorning(){
+
+let html=""
+
+let azkar=[
+
+{t:"أصبحنا وأصبح الملك لله...",c:1},
+
+{t:"اللهم بك أصبحنا وبك أمسينا...",c:1},
+
+{t:"اللهم ما أصبح بي من نعمة...",c:1},
+
+{t:"رضيت بالله ربا...",c:3},
+
+{t:"بسم الله الذي لا يضر...",c:3},
+
+{t:"اللهم إني أصبحت أشهدك...",c:4},
+
+{t:"حسبي الله لا إله إلا هو...",c:7}
+
+]
+
+azkar.forEach((z,i)=>{
+
+html+=`
+
+<div class="card">
+
+<div class="zekr">${z.t}</div>
+
+<div class="count">التكرار: <span id="c${i}">${z.c}</span></div>
+
+<button class="counter" onclick="dec(${i})">تم الذكر</button>
+
+</div>
+
+`
+
+})
+
+document.getElementById("content").innerHTML=html
+
+}
+
+function showEvening(){
+
+let html=""
+
+let azkar=[
+
+{t:"أمسينا وأمسى الملك لله...",c:1},
+
+{t:"اللهم بك أمسينا...",c:1},
+
+{t:"رضيت بالله ربا...",c:3},
+
+{t:"بسم الله الذي لا يضر...",c:3},
+
+{t:"حسبي الله لا إله إلا هو...",c:7}
+
+]
+
+azkar.forEach((z,i)=>{
+
+html+=`
+
+<div class="card">
+
+<div class="zekr">${z.t}</div>
+
+<div class="count">التكرار: <span id="c${i}">${z.c}</span></div>
+
+<button class="counter" onclick="dec(${i})">تم الذكر</button>
+
+</div>
+
+`
+
+})
+
+document.getElementById("content").innerHTML=html
+
+}
+
+function showTasbeeh(){
+
+let html=`
+
+<div class="card">
+
+<h2>السبحة الإلكترونية</h2>
+
+<p id="tasbeehCount">0</p>
+
+<button class="counter" onclick="tasbeeh()">سبحان الله</button>
+
+<button class="counter" onclick="reset()">إعادة</button>
+
+</div>
+
+`
+
+document.getElementById("content").innerHTML=html
+
+}
+
+let tasbeehCounter=0
+
+function tasbeeh(){
+
+tasbeehCounter++
+
+document.getElementById("tasbeehCount").innerText=tasbeehCounter
+
+}
+
+function reset(){
+
+tasbeehCounter=0
+
+document.getElementById("tasbeehCount").innerText=0
+
+}
+
+function dec(i){
+
+let el=document.getElementById("c"+i)
+
+let num=parseInt(el.innerText)
+
+if(num>0){
+
+num--
+
+el.innerText=num
+
+}
+
+}
+
+function toggleDark(){
+
+document.body.classList.toggle("dark")
+
+}
+
+showMorning()
+
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>موسوعة الأذكار</title>
+
+<style>
+
+body{
+direction:rtl;
+font-family:Tahoma;
+margin:0;
+background:#f5f5f5;
+}
+
+header{
+background:#0f766e;
+color:white;
+padding:20px;
+text-align:center;
+font-size:28px;
+}
+
+nav{
+background:#115e59;
+padding:10px;
+text-align:center;
+}
+
+nav button{
+margin:5px;
+padding:10px 15px;
+border:none;
+background:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin:15px 0;
+border-radius:10px;
+box-shadow:0 0 8px rgba(0,0,0,0.1);
+}
+
+.zekr{
+font-size:20px;
+margin-bottom:10px;
+}
+
+.count{
+color:#0f766e;
+margin-bottom:10px;
+}
+
+button.action{
+background:#0f766e;
+color:white;
+border:none;
+padding:8px 12px;
+border-radius:5px;
+cursor:pointer;
+}
+
+#search{
+width:100%;
+padding:10px;
+margin-bottom:20px;
+}
+
+.dark{
+background:#111827;
+color:white;
+}
+
+.dark .card{
+background:#1f2937;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>موسوعة الأذكار التفاعلية</header>
+
+<nav>
+<button onclick="loadMorning()">أذكار الصباح</button>
+<button onclick="loadEvening()">أذكار المساء</button>
+<button onclick="loadSleep()">أذكار النوم</button>
+<button onclick="loadTasbeeh()">السبحة</button>
+<button onclick="toggleDark()">الوضع الليلي</button>
+</nav>
+
+<div class="container">
+
+<input id="search" placeholder="ابحث عن ذكر..." onkeyup="searchZekr()">
+
+<div id="content"></div>
+
+</div>
+
+<script>
+
+let currentAzkar=[]
+
+function renderAzkar(list){
+
+currentAzkar=list
+
+let html=""
+
+list.forEach((z,i)=>{
+
+html+=`
+
+<div class="card">
+
+<div class="zekr">${z.text}</div>
+
+<div class="count">التكرار: <span id="c${i}">${z.count}</span></div>
+
+<button class="action" onclick="dec(${i})">تم</button>
+
+<button class="action" onclick="fav('${z.text}')">⭐</button>
+
+<button class="action" onclick="play()">🔊</button>
+
+</div>
+
+`
+
+})
+
+document.getElementById("content").innerHTML=html
+
+}
+
+function loadMorning(){
+
+let azkar=[
+
+{text:"أصبحنا وأصبح الملك لله",count:1},
+
+{text:"اللهم بك أصبحنا وبك أمسينا",count:1},
+
+{text:"اللهم ما أصبح بي من نعمة فمنك وحدك",count:1},
+
+{text:"رضيت بالله ربا وبالإسلام دينا وبمحمد نبيا",count:3},
+
+{text:"بسم الله الذي لا يضر مع اسمه شيء",count:3},
+
+{text:"حسبي الله لا إله إلا هو عليه توكلت",count:7},
+
+{text:"سبحان الله وبحمده",count:100}
+
+]
+
+renderAzkar(azkar)
+
+}
+
+function loadEvening(){
+
+let azkar=[
+
+{text:"أمسينا وأمسى الملك لله",count:1},
+
+{text:"اللهم بك أمسينا وبك أصبحنا",count:1},
+
+{text:"رضيت بالله ربا وبالإسلام دينا",count:3},
+
+{text:"بسم الله الذي لا يضر مع اسمه شيء",count:3},
+
+{text:"حسبي الله لا إله إلا هو",count:7}
+
+]
+
+renderAzkar(azkar)
+
+}
+
+function loadSleep(){
+
+let azkar=[
+
+{text:"باسمك اللهم أموت وأحيا",count:1},
+
+{text:"اللهم قني عذابك يوم تبعث عبادك",count:3},
+
+{text:"سبحان الله",count:33},
+
+{text:"الحمد لله",count:33},
+
+{text:"الله أكبر",count:34}
+
+]
+
+renderAzkar(azkar)
+
+}
+
+function dec(i){
+
+let el=document.getElementById("c"+i)
+
+let n=parseInt(el.innerText)
+
+if(n>0){
+
+n--
+
+el.innerText=n
+
+}
+
+}
+
+function loadTasbeeh(){
+
+let html=`
+
+<div class="card">
+
+<h2>السبحة الإلكترونية</h2>
+
+<p id="tas">0</p>
+
+<button class="action" onclick="tas()">تسبيح</button>
+
+<button class="action" onclick="reset()">إعادة</button>
+
+</div>
+
+`
+
+document.getElementById("content").innerHTML=html
+
+}
+
+let t=0
+
+function tas(){
+
+t++
+
+document.getElementById("tas").innerText=t
+
+}
+
+function reset(){
+
+t=0
+
+document.getElementById("tas").innerText=0
+
+}
+
+function toggleDark(){
+
+document.body.classList.toggle("dark")
+
+}
+
+function fav(text){
+
+alert("تم حفظ الذكر في المفضلة")
+
+}
+
+function play(){
+
+let audio=new Audio("https://cdn.pixabay.com/download/audio/2022/03/15/audio_4c3bb7bcb5.mp3")
+
+audio.play()
+
+}
+
+function searchZekr(){
+
+let q=document.getElementById("search").value
+
+let res=currentAzkar.filter(z=>z.text.includes(q))
+
+renderAzkar(res)
+
+}
+
+loadMorning()
+
+</script>
+
+</body>
+</html>
